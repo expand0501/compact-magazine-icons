@@ -2,4 +2,8 @@
 
 An MO2 patch for `GAMMA.Mags.Reloaded-1.05`. It reduces most full-sized magazine artwork by 20%, preserves legibility on small magazines, and caps inventory footprints at two cells per side. Any footprint that already fits within that cap stays the same. Install the ZIP below Reloaded in MO2's left pane. See the [included readme](src/readme.txt) for details in English and Russian.
 
+The 2×-upscaled atlas activates automatically with HD Inventory Icons Framework. Both atlas versions give 5- and 10-round magazines an additional 10% reduction in artwork size.
+
 Патч для `GAMMA.Mags.Reloaded-1.05`. Уменьшает большинство крупных иконок на 20% и ограничивает размеры магазинов двумя клетками по каждой стороне. Установите ZIP отдельным модом ниже Reloaded в левой панели MO2. Подробнее в [инструкции](src/readme.txt).
+
+С HD Inventory Icons Framework автоматически используются текстуры, увеличенные вдвое. Иконки магазинов на 5 и 10 патронов дополнительно уменьшены на 10% в обоих вариантах.

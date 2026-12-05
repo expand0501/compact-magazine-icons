@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0
+
+- Added an optional 2×-upscaled atlas that activates automatically with HD Inventory Icons Framework. The standard atlas remains available without the framework.
+- Reduced the artwork for 5- and 10-round magazines by about 10% in both atlases, with the same inventory footprints.
+
 ## 0.1.0
 
 - Reduced most full-sized magazine icons by 20% and adjusted selected related variants so they stay visually distinct.

@@ -1,0 +1,48 @@
+local hd_atlas = "ui\\ui_expand_compact_magazines_hd"
+local hd_config = "expand_compact_magazine_icons_hd.ltx"
+local installed = false
+
+local function adapt_magazine_hud(icon_override)
+    local hud = mag_hud
+    local xml = hud and (hud.utils_xml or utils_xml)
+    if not (xml and xml.get_item_axis) then return end
+
+    -- The loadout HUD uses table dimensions for display and the unpacked
+    -- rectangle for sampling. Only the display dimensions need scaling.
+    hud.utils_xml = setmetatable({
+        get_item_axis = function(section, grid_size, unpacked)
+            if unpacked then return xml.get_item_axis(section, grid_size, true) end
+            local axis = xml.get_item_axis(section, grid_size, unpacked)
+            if axis and section and icon_override:r_string_ex(section, "icons_texture") == hd_atlas then
+                local scale = icon_override:r_float_ex(section, "inv_grid_scale")
+                if scale and scale > 0 then
+                    axis.w = axis.w / scale
+                    axis.h = axis.h / scale
+                end
+            end
+            return axis
+        end,
+    }, { __index = xml })
+end
+
+function on_game_start()
+    if installed then return end
+    local fs = getFS()
+    if not (fs and fs:exist("$game_scripts$", "zz_hd_inventory_icons_patches.script") and
+            fs:exist("$game_config$", "icon_override\\icon_override.ltx")) then return end
+
+    local framework = aaa_rax_icon_override_mcm
+    local icon_override = framework and framework.icon_override
+    if not (icon_override and icon_override.ini and icon_override.cache) then return end
+    if not fs:exist("$game_config$", hd_config) then return end
+
+    local merged = ini_file(hd_config)
+    if not merged then return end
+
+    -- Replace the read-only data in the framework's Lua wrapper. Keep the
+    -- wrapper itself so consumers that already cached it see the same data.
+    icon_override.ini = merged
+    icon_override.cache = {}
+    installed = true
+    adapt_magazine_hud(icon_override)
+end

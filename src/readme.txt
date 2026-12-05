@@ -1,4 +1,4 @@
-Compact Magazine Icons 0.2.0 by Expand
+Compact Magazine Icons 1.0.0 by Expand
 
 Requires GAMMA.Mags.Reloaded-1.05. Install as a separate MO2 mod with
 higher left-pane priority than GAMMA.Mags.Reloaded-1.05.
@@ -15,7 +15,7 @@ remove the patch on an existing save with the game closed. The patch uses
 the original art from GAMMA Mags Reloaded and the GAMMA weapon add-ons
 that supply magazine icons.
 
-Компактные иконки магазинов 0.2.0 от Expand
+Компактные иконки магазинов 1.0.0 от Expand
 
 Требуется GAMMA.Mags.Reloaded-1.05. Установите патч отдельным модом в MO2,
 ниже GAMMA.Mags.Reloaded-1.05 в левой панели.

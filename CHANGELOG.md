@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0
+
+- First stable release for `GAMMA.Mags.Reloaded-1.05`.
+- Most full-sized magazine icons are 20% smaller. Selected extended variants retain extra length, and 5- and 10-round variants receive an additional 10% reduction.
+- Footprints are capped at two cells per side. Every footprint already within that cap is kept.
+- HD Inventory Icons Framework automatically selects the 2×-upscaled atlas. The standard atlas is available without the framework.
+
 ## 0.2.0
 
 - Added an optional 2×-upscaled atlas that activates automatically with HD Inventory Icons Framework. The standard atlas remains available without the framework.

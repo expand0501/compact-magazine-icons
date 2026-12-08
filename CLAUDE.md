@@ -18,4 +18,4 @@ Build: `python tools/mags_build_hd.py` writes both atlases and all three configs
 
 ## Tested
 
-Expand confirmed 0.2.0 (same `gamedata` as 1.0.0) in game with and without the framework. 1.1.0 is not tested in game yet.
+Expand confirmed 0.2.0 (same `gamedata` as 1.0.0) in game with and without the framework. Expand confirmed 1.1.0 in game (2026-12-09).

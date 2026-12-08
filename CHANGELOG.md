@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0
+
+- Added compact icons for the magazines of Scripted Mags. The mod works with and without it. With HD Inventory Icons Framework the two magazines whose artwork Scripted Mags replaces use its art; without the framework they keep the Mags Reloaded art.
+- Fixed oversized ammo icons covering magazines on the magazine HUD when ammo has HD icons (for example Kos' GRIP).
+- Fixed HD magazine icons drawn too large in crafting, ammo choice and similar windows.
+- Fixed a piece of another icon appearing under a magazine whose size another mod had changed, without HD Inventory Icons Framework.
+- A failed HD integration now writes a line to the log.
+
 ## 1.0.0
 
 - First stable release for `GAMMA.Mags.Reloaded-1.05`.

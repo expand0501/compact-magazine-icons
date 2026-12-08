@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 GAMMA = Path('F:/GAMMA')
 RELOADED = 'GAMMA.Mags.Reloaded-1.05'
+SCRIPTED_MAGS = '[Mags] 5- Scripted Mags Verdatim'
 MAGAZINES = 'gamedata/configs/items/weapons/magazines2'
 ICONS = ('icons_texture', 'inv_grid_x', 'inv_grid_y', 'inv_grid_width', 'inv_grid_height')
 CELL = 50
@@ -106,7 +107,7 @@ def load_icons(mods, data):
 
 
 if __name__ == '__main__':
-    active = profile('v33 - going even crazier')
+    active = profile('v38 - ATMOS')
     base = profile('G.A.M.M.A')
     base.insert(0, RELOADED)
     one = catalog(active)

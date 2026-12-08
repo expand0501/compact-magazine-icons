@@ -1,28 +1,71 @@
+local TAG = "[expand_compact_magazine_icons]"
 local hd_atlas = "ui\\ui_expand_compact_magazines_hd"
 local hd_config = "expand_compact_magazine_icons_hd.ltx"
+local hd_config_scripted = "expand_compact_magazine_icons_hd_sm.ltx"
+-- A magazine section that only Scripted Mags defines.
+local scripted_mags_section = "mag_ak12_default"
 local installed = false
+local icon_override
 
-local function adapt_magazine_hud(icon_override)
+local function divide_axis(axis, scale)
+    if axis and scale and scale > 0 then
+        axis.w = axis.w / scale
+        axis.h = axis.h / scale
+    end
+    return axis
+end
+
+local function adapt_magazine_hud()
     local hud = mag_hud
     local xml = hud and (hud.utils_xml or utils_xml)
-    if not (xml and xml.get_item_axis) then return end
+    if not (xml and xml.get_item_axis) then
+        printf("! %s magazine HUD not found, its icon sizes are not adjusted", TAG)
+        return
+    end
 
     -- The loadout HUD uses table dimensions for display and the unpacked
-    -- rectangle for sampling. Only the display dimensions need scaling.
+    -- rectangle for sampling. Only the display dimensions need scaling, for
+    -- every HD icon it shows: magazines and ammo from other icon packs.
     hud.utils_xml = setmetatable({
         get_item_axis = function(section, grid_size, unpacked)
-            if unpacked then return xml.get_item_axis(section, grid_size, true) end
-            local axis = xml.get_item_axis(section, grid_size, unpacked)
-            if axis and section and icon_override:r_string_ex(section, "icons_texture") == hd_atlas then
-                local scale = icon_override:r_float_ex(section, "inv_grid_scale")
-                if scale and scale > 0 then
-                    axis.w = axis.w / scale
-                    axis.h = axis.h / scale
-                end
+            if unpacked or not section then return xml.get_item_axis(section, grid_size, unpacked) end
+            -- Same scale lookup as the framework's inventory cells.
+            local scale
+            if icon_override:section_exist(section) then
+                scale = icon_override:r_float_ex(section, "inv_grid_scale") or 1
+            else
+                scale = SYS_GetParam(2, section, "inv_grid_scale", 1)
             end
-            return axis
+            return divide_axis(xml.get_item_axis(section, grid_size), scale)
         end,
     }, { __index = xml })
+end
+
+-- utils_xml.set_icon (crafting, ammo choice and other windows) does not read the
+-- scale from icon_override, so give it logical dimensions for our HD magazines.
+local function adapt_set_icon()
+    local set_icon = utils_xml.set_icon
+    if not set_icon then return end
+
+    utils_xml.set_icon = function(sec, ...)
+        if not (sec and icon_override:r_string_ex(sec, "icons_texture") == hd_atlas) then
+            return set_icon(sec, ...)
+        end
+
+        local get_item_axis = utils_xml.get_item_axis
+        utils_xml.get_item_axis = function(section, grid_size, unpacked)
+            if unpacked or section ~= sec then return get_item_axis(section, grid_size, unpacked) end
+            return divide_axis(get_item_axis(section, grid_size), icon_override:r_float_ex(sec, "inv_grid_scale"))
+        end
+        set_icon(sec, ...)
+        utils_xml.get_item_axis = get_item_axis
+    end
+end
+
+-- Other mods replace set_icon while their scripts load, so wrap it afterwards.
+local function actor_on_first_update()
+    UnregisterScriptCallback("actor_on_first_update", actor_on_first_update)
+    adapt_set_icon()
 end
 
 function on_game_start()
@@ -32,17 +75,24 @@ function on_game_start()
             fs:exist("$game_config$", "icon_override\\icon_override.ltx")) then return end
 
     local framework = aaa_rax_icon_override_mcm
-    local icon_override = framework and framework.icon_override
-    if not (icon_override and icon_override.ini and icon_override.cache) then return end
-    if not fs:exist("$game_config$", hd_config) then return end
+    icon_override = framework and framework.icon_override
+    if not (icon_override and icon_override.ini and icon_override.cache) then
+        printf("! %s HD Inventory Icons Framework found but its icon data is not, using standard icons", TAG)
+        return
+    end
 
-    local merged = ini_file(hd_config)
-    if not merged then return end
+    local config = system_ini():section_exist(scripted_mags_section) and hd_config_scripted or hd_config
+    local merged = fs:exist("$game_config$", config) and ini_file(config)
+    if not merged then
+        printf("! %s cannot load %s, using standard icons", TAG, config)
+        return
+    end
 
     -- Replace the read-only data in the framework's Lua wrapper. Keep the
     -- wrapper itself so consumers that already cached it see the same data.
     icon_override.ini = merged
     icon_override.cache = {}
     installed = true
-    adapt_magazine_hud(icon_override)
+    adapt_magazine_hud()
+    RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
 end

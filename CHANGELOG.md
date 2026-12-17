@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Compact Weapon Upgrade Kits 1.0.1 merged in; the mod is now "Compact Inventory Icons". Icons are unchanged. Remove the separate kits mod.
+
 ## 1.1.0
 
 - Added compact icons for the magazines of Scripted Mags. The mod works with and without it. With HD Inventory Icons Framework the two magazines whose artwork Scripted Mags replaces use its art; without the framework they keep the Mags Reloaded art.

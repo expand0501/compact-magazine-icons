@@ -1,4 +1,8 @@
-# Compact Magazine Icons
+# Compact Inventory Icons by Expand (folder and repository: compact-magazine-icons)
+
+## Merged mod
+
+Also holds Compact Weapon Upgrade Kits since 1.2.0 (`*_compact_weapon_kits*` files, `tools/compact-kit-*.py`). Not tested in game as a merged package. Decisions and history of the merged mod: `docs/parts/compact-weapon-upgrade-kits/`.
 
 Separate MO2 patch for `GAMMA.Mags.Reloaded-1.05`. Keep the 2-cell cap per axis and preserve every footprint within the cap. Artwork scale and case-by-case adjustments are fixed in the offline build. Both atlases apply an extra 10% reduction to magazines with a configured capacity of exactly 5 or 10 rounds. Avoid replacing source atlases because some are shared with weapons or other items.
 

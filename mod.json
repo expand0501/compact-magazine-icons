@@ -1,6 +1,9 @@
 {
-  "name": "Compact Magazine Icons",
-  "version": "1.1.0",
-  "zip": "Compact_Magazine_Icons_by_Expand_{version}",
-  "versionFiles": ["src/readme.txt"]
+  "name": "Compact Inventory Icons",
+  "version": "1.2.0",
+  "zip": "Compact_Inventory_Icons_by_Expand_{version}",
+  "versionFiles": [
+    "src/readme.txt",
+    "src/gamedata/configs/mod_system_zzzzzzzzzzzzzzzzzzzz_expand_compact_weapon_kits.ltx"
+  ]
 }

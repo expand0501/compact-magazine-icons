@@ -1,4 +1,6 @@
-# Compact Magazine Icons
+# Compact Inventory Icons
+
+Includes Compact Weapon Upgrade Kits: 11 weapon upgrade kits take 2x2 cells instead of 3x2. Remove the separate mod if you have it. Details are in the shipped readme.
 
 [Download the latest release](https://github.com/expand0501/compact-magazine-icons/releases/latest) · [Report a bug](https://github.com/expand0501/compact-magazine-icons/issues)
 

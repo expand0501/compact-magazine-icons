@@ -6,7 +6,7 @@ import runpy
 from PIL import Image, ImageDraw
 
 load_profile = runpy.run_path('reports/compact-kit-audit.py')['load_profile']
-project = Path('mods/compact-weapon-upgrade-kits')
+project = Path('mods/compact-magazine-icons')
 names = {
     'gurza_up': 'SR-1MP [RDS]', 'pl15_scolaz': 'PL-15', 'sr1upgr1': 'SR-1MP',
     'sr2_upkit': 'SR-2M', 'sup': 'S.U.P.', 'vitup': 'Vityaz', 'ots2_upgr_kit': 'Kiparis',

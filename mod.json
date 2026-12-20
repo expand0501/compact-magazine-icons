@@ -1,9 +1,11 @@
 {
   "name": "Compact Inventory Icons",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "zip": "Compact_Inventory_Icons_by_Expand_{version}",
   "versionFiles": [
     "src/readme.txt",
-    "src/gamedata/configs/mod_system_zzzzzzzzzzzzzzzzzzzz_expand_compact_weapon_kits.ltx"
+    "src/fomod/info.xml",
+    "src/fomod/ModuleConfig.xml",
+    "src/00 Main/gamedata/configs/mod_system_zzzzzzzzzzzzzzzzzzzz_expand_compact_weapon_kits.ltx"
   ]
 }

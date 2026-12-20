@@ -8,12 +8,12 @@ An MO2 patch for `GAMMA.Mags.Reloaded-1.05`. It reduces most full-sized magazine
 
 Magazines from Scripted Mags are covered too; that mod is optional.
 
-The 2×-upscaled atlas activates automatically with HD Inventory Icons Framework. Both atlas versions give 5- and 10-round magazines an additional 10% reduction in artwork size.
+The installer (FOMOD) offers HD Icons (default) or Standard icons. The 2×-upscaled atlas of the HD option activates automatically with HD Inventory Icons Framework. Both atlas versions give 5- and 10-round magazines an additional 10% reduction in artwork size.
 
 Патч для `GAMMA.Mags.Reloaded-1.05`. Уменьшает большинство крупных иконок на 20% и ограничивает размеры магазинов двумя клетками по каждой стороне. Установите ZIP отдельным модом ниже Reloaded в левой панели MO2. Подробнее в [инструкции](src/readme.txt).
 
 Магазины из Scripted Mags тоже поддерживаются, сам мод не обязателен.
 
-С HD Inventory Icons Framework автоматически используются текстуры, увеличенные вдвое. Иконки магазинов на 5 и 10 патронов дополнительно уменьшены на 10% в обоих вариантах.
+В установщике (FOMOD) можно выбрать HD Icons (по умолчанию) или Standard icons. С HD Inventory Icons Framework автоматически используются текстуры, увеличенные вдвое. Иконки магазинов на 5 и 10 патронов дополнительно уменьшены на 10% в обоих вариантах.
 
 Icon artwork comes from GAMMA Mags Reloaded the GAMMA weapon add-ons that supply its magazine icons, and Scripted Mags. HD integration uses HD Inventory Icons Framework by RavenAscendant and demonized.

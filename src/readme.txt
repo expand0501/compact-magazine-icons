@@ -1,6 +1,11 @@
-Compact Inventory Icons 1.2.0 by Expand
+Compact Inventory Icons 1.3.0 by Expand
 Compact Magazine Icons and Compact Weapon Upgrade Kits in one mod. Remove the separate mods if you have them.
 Компактные иконки магазинов и комплектов модернизации в одном моде. Если стоят отдельные моды, удалите их.
+
+Installer: choose HD Icons (default) or Standard icons. HD Icons only adds files;
+it is used with HD Inventory Icons Framework and does nothing without it.
+Установщик: выберите HD Icons (по умолчанию) или Standard icons. HD Icons лишь
+добавляет файлы; он работает с HD Inventory Icons Framework и без него ничего не меняет.
 
 === Magazines / Магазины ===
 
@@ -25,7 +30,7 @@ art; without the framework they keep the Mags Reloaded art. Without
 Scripted Mags the log shows "[DLTX] WARNING: Attemped to override section"
 lines for its magazines; they are harmless.
 
-Компактные иконки магазинов 1.2.0 от Expand
+Компактные иконки магазинов 1.3.0 от Expand
 
 Требуется GAMMA.Mags.Reloaded-1.05. Установите патч отдельным модом в MO2,
 ниже GAMMA.Mags.Reloaded-1.05 в левой панели.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- The ZIP is now a FOMOD installer with two options: HD Icons (default, same files as before) and Standard icons (smaller install, no HD files). Icons are unchanged.
+
 ## 1.2.0
 
 - Compact Weapon Upgrade Kits 1.0.1 merged in; the mod is now "Compact Inventory Icons". Icons are unchanged. Remove the separate kits mod.

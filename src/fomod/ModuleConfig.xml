@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>Compact Inventory Icons 1.3.0</moduleName>
+  <requiredInstallFiles>
+    <folder source="00 Main\gamedata" destination="gamedata" priority="0" />
+    <file source="readme.txt" destination="readme.txt" priority="0" />
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="Icon quality">
+      <optionalFileGroups order="Explicit">
+        <group name="Icons" type="SelectExactlyOne">
+          <plugins order="Explicit">
+            <plugin name="HD Icons">
+              <description>Recommended. Adds 2x-upscaled icons that HD Inventory Icons Framework uses automatically. Without the framework the standard icons are used, so this option is safe either way.
+
+Рекомендуется. Добавляет иконки, увеличенные вдвое, которые HD Inventory Icons Framework использует автоматически. Без фреймворка используются стандартные иконки, поэтому вариант безопасен в любом случае.</description>
+              <files>
+                <folder source="01 HD Icons\gamedata" destination="gamedata" priority="1" />
+              </files>
+              <typeDescriptor>
+                <type name="Recommended" />
+              </typeDescriptor>
+            </plugin>
+            <plugin name="Standard icons">
+              <description>Only the standard-resolution icons. Choose this if you do not use HD Inventory Icons Framework and want a smaller install.
+
+Только иконки стандартного разрешения. Выбирайте, если не используете HD Inventory Icons Framework и хотите меньший размер установки.</description>
+              <typeDescriptor>
+                <type name="Optional" />
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>
